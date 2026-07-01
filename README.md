@@ -34,7 +34,7 @@ App using a postgres database. All information about links is recorded in it. Th
 
 The table is automatically created (if the table does not exist) every time when starting app.
 It's possible because of 
-`pg_table_builder` [module](https://github.com/byBenPuls/table-builder-pg).
+`pg_table_builder` module.
 
 After successful record in postgres database data save in a redis database. 
 Data keep in key=value format in RAM machine.

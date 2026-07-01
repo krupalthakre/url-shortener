@@ -2,7 +2,7 @@
 name = "url-shortener"
 version = "0.1.0"
 description = ""
-authors = ["Ben <discordben7@gmail.com>"]
+authors = ["Krupal Thakre <krupalthakre2005@gmail.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
