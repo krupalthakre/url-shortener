@@ -1,0 +1,33 @@
+version: "3.12"
+
+services:
+  postgres:
+    image: postgres:latest
+    restart: always
+    ports:
+      - "5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    healthcheck:
+      test: ["CMD-SHELL", "docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}:{{.NetworkSettings.Ports}}", "postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis
+    ports:
+      - "6379"
+  app:
+    build:
+      context: .
+      target: development
+    command: |
+      sh entrypoint.sh
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
