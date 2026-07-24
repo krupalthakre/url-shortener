@@ -3,14 +3,13 @@ import logging
 from typing import Optional
 
 import asyncpg
-from src.settings import settings
 from pg_table_builder import Table, Column, Text, Serial
 
 table = Table(
     'links',
-    Column('id', Serial()),
-    Column('original', Text()),
-    Column('modified', Text())
+    Column('id', Serial(primary_key=True)),
+    Column('original', Text(unique=True, not_null=True)),
+    Column('modified', Text(unique=True, not_null=True))
 )
 
 # variable `table` returning SQL query for creation table, however has a type str
@@ -60,6 +59,3 @@ class Database:
             logger.debug('Connection closed')
         else:
             logger.warning('Cannot close database pool because pool is not created')
-
-
-postgres = Database(dsn=settings.postgres_url)
